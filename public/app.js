@@ -2,6 +2,8 @@ import { api, getToken, clearToken } from "./api.js";
 import { startQuiz, submitQuiz } from "./quiz.js";
 import { searchNotes } from "./search.js";
 import { loadChat, sendMessage, clearChat } from "./chat.js";
+import { loadFlashcards } from "./flashcards.js";
+import { loadExamQuestions } from "./exam.js";
 
 // No token? Back to the login page
 if (!getToken()) window.location.href = "/";
@@ -72,6 +74,8 @@ async function loadDocuments() {
   renderList("#document-list", documents, toText, [
     { label: "Summarise", onClick: summariseDocument },
     { label: "Quiz", onClick: startQuiz },
+    { label: "Flashcards", onClick: loadFlashcards },
+    { label: "Exam Qs", onClick: loadExamQuestions },
     { label: "Delete", onClick: deleteDocument },
   ]);
 }

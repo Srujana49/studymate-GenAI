@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Study Buddy</title>
+  <title>OS Study Buddy · Operating Systems AI Assistant</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
-    <h1>📚 Study Buddy</h1>
+    <h1>🖥️ OS Study Buddy</h1>
     <span id="user-name"></span>
     <button id="logout-button" class="secondary">Log out</button>
   </header>
@@ -29,7 +29,7 @@
       <h2>My notes</h2>
       <form id="note-form">
         <input name="title" placeholder="Title" required>
-        <input name="subject" placeholder="Subject (optional)">
+        <input name="subject" placeholder="OS Topic (e.g. Scheduling, Deadlocks, Paging)">
         <textarea name="content" placeholder="Write your note..." rows="4" required></textarea>
         <button type="submit">Add note</button>
       </form>
@@ -39,7 +39,7 @@
     <section class="card wide">
       <h2>Search my PDFs</h2>
       <form id="search-form">
-        <input name="query" placeholder="Ask in your own words, e.g. why do processes get stuck?" required>
+        <input name="query" placeholder="Ask in your own words, e.g. why do processes get stuck in a deadlock?" required>
         <button type="submit">Search</button>
       </form>
       <ul id="search-results" class="list"></ul>
@@ -66,6 +66,18 @@
       <form id="quiz-form" hidden></form>
       <h3>Past scores</h3>
       <ul id="history-list" class="list"></ul>
+    </section>
+
+    <section class="card wide">
+      <h2>Flashcards</h2>
+      <p id="flashcards-intro" class="muted">Click Flashcards next to one of your PDFs to generate OS revision cards.</p>
+      <div id="flashcards-grid" class="flashcards-grid"></div>
+    </section>
+
+    <section class="card wide">
+      <h2>Important Exam Questions</h2>
+      <p id="exam-intro" class="muted">Click Exam Qs next to one of your PDFs for likely 2, 5, and 10-mark questions.</p>
+      <ul id="exam-list" class="exam-list"></ul>
     </section>
   </main>
   <script type="module" src="app.js"></script>

@@ -51,13 +51,15 @@ summary { margin: 8px 0 16px; cursor: pointer; }
 .list { margin: 0; padding: 0; list-style: none; }
 .list li {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: flex-start;
   align-items: center;
-  gap: 12px;
-  padding: 10px 0;
+  gap: 8px;
+  padding: 12px 0;
   border-top: 1px solid #ece7e3;
 }
-.list li span { flex: 1; }
+.list li span { flex: 1 1 100%; word-break: break-word; }
+.list li button { padding: 7px 12px; font-size: 14px; }
 .muted { color: #8c8580; }
 .summary { white-space: pre-wrap; line-height: 1.6; } /* keep the AI's line breaks */
 
@@ -103,4 +105,61 @@ form.row input { flex: 1; }
   text-align: center;
   color: #6b1f1f;
   font-weight: 600;
+}
+
+/* ---------- Flashcards & Important Exam Questions ---------- */
+.flashcards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.flashcard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #ece7e3;
+  border-radius: 10px;
+  background: #faf7f5;
+  transition: border-color 0.2s, background 0.2s;
+}
+.flashcard.flipped {
+  border-color: #6b1f1f;
+  background: #fff8f6;
+}
+.flashcard-question { margin: 0; font-weight: 600; line-height: 1.4; }
+.flashcard-answer {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px dashed #d6cfca;
+  color: #2f5d3a;
+  line-height: 1.5;
+}
+.flashcard button { margin-top: auto; align-self: flex-start; }
+
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #ece7e3;
+  color: #4b4744;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge.marks { background: #6b1f1f; color: white; }
+
+.exam-list { margin: 0; padding: 0; list-style: none; }
+.exam-item {
+  padding: 14px 0;
+  border-top: 1px solid #ece7e3;
+}
+.exam-meta { display: flex; gap: 8px; margin-bottom: 8px; }
+.exam-question { margin: 0 0 8px; font-weight: 600; line-height: 1.5; }
+.exam-points { margin: 8px 0 0 18px; padding: 0; line-height: 1.6; }
+
+@media (max-width: 600px) {
+  .topbar { padding: 12px 16px; flex-wrap: wrap; }
+  .grid { padding: 0 16px 24px; gap: 16px; }
+  .list li { flex-wrap: wrap; }
 }

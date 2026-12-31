@@ -5,6 +5,8 @@ import documentsRouter from "./src/documents.routes.js";
 import quizzesRouter from "./src/quizzes.routes.js";
 import searchRouter from "./src/search.routes.js";
 import chatRouter from "./src/chat.routes.js";
+import flashcardsRouter from "./src/flashcards.routes.js";
+import examRouter from "./src/exam.routes.js";
 import { findAllSubjects } from "./src/notes.model.js";
 import { logger, requireAuth, notFound, errorHandler } from "./src/middleware.js";
 
@@ -27,6 +29,8 @@ app.use("/api/documents", documentsRouter);
 app.use("/api/quizzes", quizzesRouter);
 app.use("/api/search", searchRouter);
 app.use("/api/chat", chatRouter);
+app.use("/api/flashcards", flashcardsRouter);
+app.use("/api/exam-questions", examRouter);
 
 app.get("/api/subjects", requireAuth, (req, res) => {
   res.json(findAllSubjects(req.userId));
