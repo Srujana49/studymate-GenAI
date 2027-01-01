@@ -99,3 +99,15 @@ Express serves the files in `public/` (`app.use(express.static("public"))`), so 
 | `public/app.html` + `app.js` | Your PDFs and notes: upload, add, delete |
 | `public/api.js` | One `api()` function that calls the backend with the token |
 | `public/style.css` | All the styling |
+
+
+
+## Contribution
+
+This project is developed collaboratively by our team.
+
+My contribution:
+- Updated project documentation.
+- Verified PDF search functionality.
+- Tested the AI chat feature with uploaded study notes.
+- Helped improve project usability and documentation.
