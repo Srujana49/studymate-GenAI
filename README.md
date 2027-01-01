@@ -1,8 +1,33 @@
-# Study Buddy API
+# StudyMate-GenAI
 
-Reference code for **Modern GenAI & Backend Systems** (5th sem, 2026-27).
-Study Buddy is an AI study assistant: upload notes, chat with them, and generate quizzes.
+## AI-Powered Study Assistant
+
+StudyMate-GenAI is an intelligent study platform designed to help students prepare for examinations. Students can upload PDF notes, generate AI-powered summaries and quizzes, search their study materials, chat with their notes, create flashcards, and prepare exam questions.
+
+The project is customized for Operating Systems (OS) learning and revision.
 This repo grows class by class.
+
+
+## Key Features
+
+- User Registration and Login
+- Upload and manage PDF study materials
+- AI-powered PDF summarization
+- Automatic quiz generation
+- Quiz scoring and score history
+- Search PDFs by meaning
+- Chat with uploaded notes using AI
+- AI-generated flashcards
+- Operating Systems exam question preparation
+
+## Technologies Used
+
+- Frontend: HTML, CSS, JavaScript
+- Backend: Node.js and Express.js
+- Database: SQLite
+- AI Integration: Google Gemini API
+- Authentication: JWT and bcrypt
+- PDF Processing: Multer and pdf-parse
 
 ## Checkpoints
 
