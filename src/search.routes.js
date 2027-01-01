@@ -1,20 +1,28 @@
+
 import { Router } from "express";
 import { validate, requireAuth } from "./middleware.js";
 import { searchSchema } from "./search.schema.js";
-import { searchNotes } from "./search.js";
+import { answerQuestion } from "./chat.js";
 import { sendAiError } from "./ai.js";
 
 const router = Router();
 router.use(requireAuth);
 
-// POST /api/search   { "query": "processes waiting forever", "limit": 5 }
+// POST /api/search - Generate answers from uploaded PDF notes
 router.post("/", validate(searchSchema), async (req, res) => {
-  const { query, limit } = req.body;
+  const { query } = req.body;
+
   try {
-    const results = await searchNotes(req.userId, query, limit);
+    const { answer, sources } = await answerQuestion(
+      req.userId,
+      query,
+      []
+    );
+
     res.json({
       query,
-      results: results.map((result) => ({ ...result, score: Number(result.score.toFixed(3)) })),
+      answer,
+      sources,
     });
   } catch (error) {
     sendAiError(res, error);
@@ -22,3 +30,6 @@ router.post("/", validate(searchSchema), async (req, res) => {
 });
 
 export default router;
+
+
+
